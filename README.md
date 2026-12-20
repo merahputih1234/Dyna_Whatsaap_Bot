@@ -82,6 +82,9 @@ perangkat** dan scan QR. Jangan unggah atau bagikan QR. Jangan membuka port
 berlaku sementara. Setelah terhubung, kredensial tersimpan di `session/` dan
 halaman tidak lagi menampilkan QR.
 
+Port preview default `3102` dapat diganti melalui `QR_PREVIEW_PORT`. Jika
+diubah, gunakan nomor port yang sama pada perintah SSH tunnel dan URL browser.
+
 ### 5. Aktifkan kembali setelah reboot
 
 Jalankan perintah berikut:
@@ -129,6 +132,8 @@ Preview QR hanya untuk pairing privat. Akses melalui SSH tunnel:
 ```bash
 ssh -N -L 3102:127.0.0.1:3102 USER@VPS_HOST
 ```
+
+Jika `QR_PREVIEW_PORT` diubah, sesuaikan kedua port `3102` pada perintah di atas.
 
 Buka `http://127.0.0.1:3102`, lalu scan menggunakan
 **WhatsApp > Perangkat tertaut > Tautkan perangkat**. Jangan bagikan QR atau

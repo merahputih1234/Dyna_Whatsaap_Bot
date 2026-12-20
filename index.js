@@ -19,10 +19,13 @@ const { startTaqueWebhookServer } = require('./src/services/taqueWebhook');
 const { ALLOWED_NUMBERS } = process.env;
 const BOT_PROFILE_NAME = 'Dyna BOT Taque';
 const QR_IMAGE_PATH = path.join(process.cwd(), 'qr.png');
-const qrPreview = createQrPreviewServer();
+const QR_PREVIEW_PORT = Number(process.env.QR_PREVIEW_PORT || 3102);
+const qrPreview = createQrPreviewServer({ port: QR_PREVIEW_PORT });
 
 qrPreview.listen()
-  .then(() => console.log('[QR Preview] Siap di http://127.0.0.1:3102 (akses melalui SSH tunnel saja).'))
+  .then((address) =>
+    console.log(`[QR Preview] Siap di http://127.0.0.1:${address.port} (akses melalui SSH tunnel saja).`)
+  )
   .catch((error) => console.error('[QR Preview] Gagal membuka server lokal:', error.message));
 
 async function removeQrImage() {
@@ -76,7 +79,7 @@ async function removeQrImage() {
         qrPreview.setImage(qrImage);
         await fs.promises.writeFile(QR_IMAGE_PATH, qrImage, { mode: 0o600 });
         await fs.promises.chmod(QR_IMAGE_PATH, 0o600);
-        console.log('[QR] QR terbaru tersedia melalui preview privat di http://127.0.0.1:3102.');
+        console.log(`[QR] QR terbaru tersedia melalui preview privat di http://127.0.0.1:${QR_PREVIEW_PORT}.`);
       } catch (error) {
         qrPreview.clear();
         console.error('[QR Error]', error.message);
