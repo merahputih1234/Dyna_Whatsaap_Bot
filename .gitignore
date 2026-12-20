@@ -1,0 +1,10 @@
+node_modules/
+session/
+state/
+.env
+.env.*
+!.env.example
+data/
+data.sqlite
+qr.png
+assets/profile.jpg

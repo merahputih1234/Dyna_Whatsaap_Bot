@@ -1,0 +1,41 @@
+{
+  "name": "starter-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test tests/bot.test.js tests/taque-integration.test.js tests/qrPreview.test.js",
+    "dev": "nodemon index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.24",
+    "dotenv": "^16.3.1",
+    "jimp": "^1.7.0",
+    "nodemon": "^3.0.1",
+    "openai": "^7.77.0",
+    "pepesan": "github:mqad21/pepesan",
+    "qrcode": "^1.5.3",
+    "string-template": "^1.0.0"
+  },
+  "overrides": {
+    "pepesan": {
+      "jimp": "1.7.0",
+      "sqlite3": "6.0.1"
+    },
+    "sequelize": {
+      "uuid": "11.1.1"
+    },
+    "tar": "8.1.9"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "session/*"
+    ]
+  }
+}
